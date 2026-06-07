@@ -5,6 +5,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useAppStore } from '../../store/useAppStore';
 import { onboardingSchema, OnboardingInput } from '../../lib/validations/user';
+import { useTranslation } from '../../lib/i18n';
 import { Sparkles, Calendar, Clock, MapPin, User, Compass, CheckCircle } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -13,6 +14,7 @@ export default function OnboardingModal() {
   const [loadingState, setLoadingState] = useState<'idle' | 'calculating' | 'completed'>('idle');
   const [loadingStep, setLoadingStep] = useState(0);
   const [computedSigns, setComputedSigns] = useState<{ sun: string, moon: string, rising: string } | null>(null);
+  const { t } = useTranslation();
 
   const { register, handleSubmit, formState: { errors } } = useForm<OnboardingInput>({
     resolver: zodResolver(onboardingSchema),
@@ -25,10 +27,10 @@ export default function OnboardingModal() {
   });
 
   const loadingStepsText = [
-    'Intersecting birth time with coordinates...',
-    'Locating Sun and Moon positions...',
-    'Calculating house transits & Ascendant degrees...',
-    'Synthesizing celestial alignments...'
+    t('onboarding.steps.0'),
+    t('onboarding.steps.1'),
+    t('onboarding.steps.2'),
+    t('onboarding.steps.3')
   ];
 
   const onSubmit = async (data: OnboardingInput) => {
@@ -78,11 +80,11 @@ export default function OnboardingModal() {
                   <Sparkles className="w-6 h-6 text-white" />
                 </div>
                 <h2 className="font-serif text-3xl font-bold tracking-wide text-zinc-100">
-                  Rashi<span className="text-brand-red">app</span>
+                  {t('sidebar.brand').substring(0, 5)}<span className="text-brand-red">{t('sidebar.brand').substring(5)}</span>
                 </h2>
-                <p className="text-xs font-bold uppercase tracking-widest text-brand-gold mt-1">Your Celestial Guide</p>
+                <p className="text-xs font-bold uppercase tracking-widest text-brand-gold mt-1">{t('sidebar.tagline')}</p>
                 <p className="text-sm text-zinc-400 mt-3 max-w-sm mx-auto">
-                  Enter your details to calculate your unique birth chart, planet degrees, and daily cosmic forecast.
+                  {t('onboarding.welcome_desc')}
                 </p>
               </div>
 
@@ -90,13 +92,13 @@ export default function OnboardingModal() {
                 {/* Name */}
                 <div className="space-y-1.5">
                   <label className="text-xs font-bold text-zinc-400 block ml-1 uppercase tracking-wider">
-                    Full Name
+                    {t('onboarding.form.name_label')}
                   </label>
                   <div className="relative">
                     <User className="absolute left-3 top-3 w-4.5 h-4.5 text-zinc-500" />
                     <input 
                       type="text" 
-                      placeholder="e.g. Arjun Sharma"
+                      placeholder={t('onboarding.form.name_placeholder')}
                       {...register('name')}
                       className="w-full pl-10 pr-4 py-2.5 bg-white/5 border border-cosmic-border rounded-xl text-sm text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-brand-red/50 focus:ring-1 focus:ring-brand-red/30 transition-all"
                     />
@@ -109,7 +111,7 @@ export default function OnboardingModal() {
                   {/* Birth Date */}
                   <div className="space-y-1.5">
                     <label className="text-xs font-bold text-zinc-400 block ml-1 uppercase tracking-wider">
-                      Date of Birth
+                      {t('onboarding.form.date_label')}
                     </label>
                     <div className="relative">
                       <Calendar className="absolute left-3 top-3 w-4.5 h-4.5 text-zinc-500" />
@@ -125,7 +127,7 @@ export default function OnboardingModal() {
                   {/* Birth Time */}
                   <div className="space-y-1.5">
                     <label className="text-xs font-bold text-zinc-400 block ml-1 uppercase tracking-wider">
-                      Time of Birth
+                      {t('onboarding.form.time_label')}
                     </label>
                     <div className="relative">
                       <Clock className="absolute left-3 top-3 w-4.5 h-4.5 text-zinc-500" />
@@ -142,20 +144,20 @@ export default function OnboardingModal() {
                 {/* Place of Birth */}
                 <div className="space-y-1.5">
                   <label className="text-xs font-bold text-zinc-400 block ml-1 uppercase tracking-wider">
-                    Place of Birth
+                    {t('onboarding.form.place_label')}
                   </label>
                   <div className="relative">
                     <MapPin className="absolute left-3 top-3 w-4.5 h-4.5 text-zinc-500" />
                     <input 
                       type="text" 
-                      placeholder="City, Country (e.g. Mumbai, India)"
+                      placeholder={t('onboarding.form.place_placeholder')}
                       {...register('birthPlace')}
                       className="w-full pl-10 pr-4 py-2.5 bg-white/5 border border-cosmic-border rounded-xl text-sm text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-brand-red/50 focus:ring-1 focus:ring-brand-red/30 transition-all"
                     />
                   </div>
                   {errors.birthPlace && <p className="text-xs text-brand-red ml-1">{errors.birthPlace.message}</p>}
                   <p className="text-[10px] text-zinc-500 ml-1 leading-relaxed">
-                    Used to approximate your celestial ascendant and planet houses.
+                    {t('onboarding.form.place_desc', { defaultValue: 'Used to approximate your celestial ascendant and planet houses.' })}
                   </p>
                 </div>
 
@@ -165,7 +167,7 @@ export default function OnboardingModal() {
                   className="w-full py-3 mt-4 bg-brand-red hover:bg-brand-red-hover text-white text-sm font-bold rounded-xl transition-all flex items-center justify-center gap-2 shadow-md red-glow"
                 >
                   <Compass className="w-4 h-4 animate-spin-slow" />
-                  <span>Begin Reading</span>
+                  <span>{t('onboarding.form.button')}</span>
                 </button>
               </form>
             </motion.div>
@@ -192,7 +194,7 @@ export default function OnboardingModal() {
                   <Compass className="w-6 h-6 text-brand-gold animate-spin-slow" />
                 </div>
               </div>
-              <h3 className="text-lg font-semibold text-zinc-200">Aligning Your Stars</h3>
+              <h3 className="text-lg font-semibold text-zinc-200">{t('onboarding.calculating')}</h3>
               <p className="text-xs text-zinc-400 mt-2 h-4 transition-all duration-300 font-sans italic">
                 {loadingStepsText[loadingStep]}
               </p>
@@ -210,25 +212,25 @@ export default function OnboardingModal() {
               <div className="w-12 h-12 rounded-full bg-green-500/10 border border-green-500/30 flex items-center justify-center mx-auto mb-6">
                 <CheckCircle className="w-6 h-6 text-green-400" />
               </div>
-              <h3 className="font-serif text-2xl font-bold text-zinc-100 mb-2">Your Celestial Blueprint</h3>
-              <p className="text-sm text-zinc-400 mb-8">Your astrological parameters have been decoded:</p>
+              <h3 className="font-serif text-2xl font-bold text-zinc-100 mb-2">{t('onboarding.decoded.title')}</h3>
+              <p className="text-sm text-zinc-400 mb-8">{t('onboarding.decoded.desc')}</p>
 
               {/* Signs Display grid */}
               <div className="grid grid-cols-3 gap-3 mb-8">
                 <div className="p-4 rounded-xl bg-white/5 border border-cosmic-border">
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-500 block mb-1">Sun Sign</span>
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-500 block mb-1">{t('onboarding.decoded.sun')}</span>
                   <span className="text-2xl block mb-1">☀️</span>
-                  <span className="text-sm font-semibold text-brand-gold">{computedSigns.sun}</span>
+                  <span className="text-sm font-semibold text-brand-gold">{t(`zodiac.${computedSigns.sun}.name`)}</span>
                 </div>
                 <div className="p-4 rounded-xl bg-white/5 border border-cosmic-border">
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-500 block mb-1">Moon Sign</span>
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-500 block mb-1">{t('onboarding.decoded.moon')}</span>
                   <span className="text-2xl block mb-1">🌙</span>
-                  <span className="text-sm font-semibold text-brand-gold">{computedSigns.moon}</span>
+                  <span className="text-sm font-semibold text-brand-gold">{t(`zodiac.${computedSigns.moon}.name`)}</span>
                 </div>
                 <div className="p-4 rounded-xl bg-white/5 border border-cosmic-border">
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-500 block mb-1">Rising Sign</span>
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-500 block mb-1">{t('onboarding.decoded.rising')}</span>
                   <span className="text-2xl block mb-1">🌅</span>
-                  <span className="text-sm font-semibold text-brand-gold">{computedSigns.rising}</span>
+                  <span className="text-sm font-semibold text-brand-gold">{t(`zodiac.${computedSigns.rising}.name`)}</span>
                 </div>
               </div>
 
@@ -236,7 +238,7 @@ export default function OnboardingModal() {
                 onClick={handleFinish}
                 className="w-full py-3 bg-brand-red hover:bg-brand-red-hover text-white text-sm font-bold rounded-xl transition-all shadow-md red-glow"
               >
-                Enter Your Sanctuary
+                {t('onboarding.decoded.button')}
               </button>
             </motion.div>
           )}

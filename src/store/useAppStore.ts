@@ -20,6 +20,7 @@ interface AppState {
   activeTab: 'today' | 'birth-chart' | 'compatibility' | 'transits' | 'settings';
   premiumModalOpen: boolean;
   onboardingOpen: boolean;
+  language: 'en' | 'hi' | 'es';
   
   // User Profile States
   currentUser: UserProfile | null;
@@ -30,6 +31,7 @@ interface AppState {
   setActiveTab: (tab: 'today' | 'birth-chart' | 'compatibility' | 'transits' | 'settings') => void;
   setPremiumModalOpen: (open: boolean) => void;
   setOnboardingOpen: (open: boolean) => void;
+  setLanguage: (lang: 'en' | 'hi' | 'es') => void;
   setCurrentUser: (user: UserProfile | null) => void;
   
   // High-level Actions
@@ -64,6 +66,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   activeTab: 'today',
   premiumModalOpen: false,
   onboardingOpen: false,
+  language: 'en',
   
   currentUser: defaultUser,
   astrologicalProfile: initialProfile,
@@ -72,6 +75,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   setActiveTab: (tab) => set({ activeTab: tab }),
   setPremiumModalOpen: (open) => set({ premiumModalOpen: open }),
   setOnboardingOpen: (open) => set({ onboardingOpen: open }),
+  setLanguage: (lang) => set({ language: lang }),
   
   setCurrentUser: (user) => {
     if (user) {

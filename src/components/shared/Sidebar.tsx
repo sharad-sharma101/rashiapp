@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { useAppStore } from '../../store/useAppStore';
+import { useTranslation } from '../../lib/i18n';
 import { 
   Sun, 
   Compass, 
@@ -28,6 +29,7 @@ export default function Sidebar() {
     setPremiumModalOpen,
     logoutUser
   } = useAppStore();
+  const { t } = useTranslation();
 
   // Collapsible section states
   const [overviewOpen, setOverviewOpen] = useState(true);
@@ -61,7 +63,7 @@ export default function Sidebar() {
               <Sparkles className="w-5 h-5 text-white" />
             </div>
             <span className="font-serif text-xl font-bold tracking-wider">
-              Rashi<span className="text-brand-red">app</span>
+              {t('sidebar.brand').substring(0, 5)}<span className="text-brand-red">{t('sidebar.brand').substring(5)}</span>
             </span>
           </div>
           <button 
@@ -80,9 +82,9 @@ export default function Sidebar() {
           <div className="flex-1 min-w-0">
             <h4 className="text-sm font-semibold truncate text-zinc-100">{currentUser.name}</h4>
             <p className="text-xs text-zinc-400 flex items-center gap-1">
-              <span>♏ Scorpio</span>
+              <span>♏ {t(`zodiac.${currentUser.sunSign}.name`)}</span>
               <span className="text-zinc-600">•</span>
-              <span>☽ Moon</span>
+              <span>☽ {t(`zodiac.${currentUser.moonSign}.name`)}</span>
             </p>
           </div>
           {currentUser.isPremium && (
@@ -98,7 +100,7 @@ export default function Sidebar() {
               onClick={() => setOverviewOpen(!overviewOpen)}
               className="w-full flex items-center justify-between px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-zinc-500 hover:text-zinc-300 cursor-pointer text-left"
             >
-              <span>Overview</span>
+              <span>{t('sidebar.overview')}</span>
               {overviewOpen ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
             </button>
             
@@ -109,21 +111,21 @@ export default function Sidebar() {
                   className={`w-full flex items-center gap-3 py-2 px-3 text-sm rounded-lg ${getActiveStyle('today')}`}
                 >
                   <Sun className="w-4 h-4" />
-                  <span>Today</span>
+                  <span>{t('sidebar.tabs.today')}</span>
                 </button>
                 <button 
                   onClick={() => handleTabClick('birth-chart')}
                   className={`w-full flex items-center gap-3 py-2 px-3 text-sm rounded-lg ${getActiveStyle('birth-chart')}`}
                 >
                   <Compass className="w-4 h-4" />
-                  <span>Birth Chart</span>
+                  <span>{t('sidebar.tabs.birth_chart')}</span>
                 </button>
                 <button 
                   onClick={() => handleTabClick('compatibility')}
                   className={`w-full flex items-center gap-3 py-2 px-3 text-sm rounded-lg ${getActiveStyle('compatibility')}`}
                 >
                   <Heart className="w-4 h-4" />
-                  <span>Compatibility</span>
+                  <span>{t('sidebar.tabs.compatibility')}</span>
                 </button>
                 <button 
                   onClick={() => handleTabClick('transits')}
@@ -131,7 +133,7 @@ export default function Sidebar() {
                 >
                   <div className="flex items-center gap-3">
                     <TrendingUp className="w-4 h-4" />
-                    <span>Transits</span>
+                    <span>{t('sidebar.tabs.transits')}</span>
                   </div>
                   <span className="bg-brand-red text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full">3</span>
                 </button>
@@ -145,7 +147,7 @@ export default function Sidebar() {
               onClick={() => setReadingsOpen(!readingsOpen)}
               className="w-full flex items-center justify-between px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-zinc-500 hover:text-zinc-300 cursor-pointer text-left"
             >
-              <span>Readings</span>
+              <span>{t('sidebar.readings')}</span>
               {readingsOpen ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
             </button>
             
@@ -156,21 +158,21 @@ export default function Sidebar() {
                   className="w-full flex items-center gap-3 py-2 px-3 text-sm rounded-lg text-zinc-400 hover:text-zinc-200 hover:bg-white/5 border-l-4 border-transparent cursor-pointer transition-all duration-150"
                 >
                   <Calendar className="w-4 h-4 text-zinc-500" />
-                  <span>Daily</span>
+                  <span>{t('transits.report_types.daily')}</span>
                 </button>
                 <button 
                   onClick={() => handleTabClick('transits')} 
                   className="w-full flex items-center gap-3 py-2 px-3 text-sm rounded-lg text-zinc-400 hover:text-zinc-200 hover:bg-white/5 border-l-4 border-transparent cursor-pointer transition-all duration-150"
                 >
                   <Calendar className="w-4 h-4 text-zinc-500" />
-                  <span>Weekly</span>
+                  <span>{t('transits.report_types.weekly')}</span>
                 </button>
                 <button 
                   onClick={() => handleTabClick('transits')} 
                   className="w-full flex items-center gap-3 py-2 px-3 text-sm rounded-lg text-zinc-400 hover:text-zinc-200 hover:bg-white/5 border-l-4 border-transparent cursor-pointer transition-all duration-150"
                 >
                   <Calendar className="w-4 h-4 text-zinc-500" />
-                  <span>Monthly</span>
+                  <span>{t('transits.report_types.monthly')}</span>
                 </button>
               </div>
             )}
@@ -182,7 +184,7 @@ export default function Sidebar() {
               onClick={() => setAccountOpen(!accountOpen)}
               className="w-full flex items-center justify-between px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-zinc-500 hover:text-zinc-300 cursor-pointer text-left"
             >
-              <span>Account</span>
+              <span>{t('sidebar.account')}</span>
               {accountOpen ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
             </button>
             
@@ -193,14 +195,14 @@ export default function Sidebar() {
                   className={`w-full flex items-center gap-3 py-2 px-3 text-sm rounded-lg ${getActiveStyle('settings')}`}
                 >
                   <UserIcon className="w-4 h-4" />
-                  <span>Profile</span>
+                  <span>{t('settings.birth_details.title')}</span>
                 </button>
                 <button 
                   onClick={() => handleTabClick('settings')}
                   className={`w-full flex items-center gap-3 py-2 px-3 text-sm rounded-lg ${getActiveStyle('settings')}`}
                 >
                   <SettingsIcon className="w-4 h-4" />
-                  <span>Settings</span>
+                  <span>{t('sidebar.tabs.settings')}</span>
                 </button>
               </div>
             )}
@@ -216,16 +218,16 @@ export default function Sidebar() {
             <div className="absolute top-0 left-0 w-full h-1/2 bg-brand-red/10 blur-xl opacity-50"></div>
             <h5 className="text-xs font-bold text-brand-gold flex items-center justify-center gap-1 mb-1">
               <Crown className="w-3.5 h-3.5 fill-brand-gold text-brand-gold animate-bounce" />
-              Go Premium
+              {t('sidebar.go_premium')}
             </h5>
             <p className="text-[10px] text-zinc-400 mb-3 leading-relaxed">
-              Unlock full birth chart analysis, synastry reports & transit alerts.
+              {t('sidebar.premium_desc')}
             </p>
             <button 
               onClick={() => setPremiumModalOpen(true)}
               className="w-full py-2 bg-brand-red hover:bg-brand-red-hover text-white text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1.5 shadow-md red-glow cursor-pointer"
             >
-              Upgrade Now
+              {t('sidebar.upgrade_now')}
               <ChevronRight className="w-3 h-3" />
             </button>
           </div>
@@ -235,9 +237,9 @@ export default function Sidebar() {
           <div className="p-3 rounded-xl bg-brand-gold/5 border border-brand-gold/20 text-center relative">
             <h5 className="text-xs font-bold text-brand-gold flex items-center justify-center gap-1">
               <Crown className="w-3.5 h-3.5 fill-brand-gold text-brand-gold" />
-              Premium Active
+              {t('sidebar.premium_active')}
             </h5>
-            <p className="text-[9px] text-zinc-400 mt-1">Unlimited celestial insights unlocked.</p>
+            <p className="text-[9px] text-zinc-400 mt-1">{t('sidebar.premium_active_desc')}</p>
           </div>
         )}
 
@@ -246,7 +248,7 @@ export default function Sidebar() {
           className="w-full py-2 bg-transparent hover:bg-white/5 border border-white/10 text-zinc-400 hover:text-zinc-200 text-xs font-medium rounded-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
         >
           <LogOut className="w-3.5 h-3.5" />
-          <span>Sign Out</span>
+          <span>{t('sidebar.sign_out')}</span>
         </button>
       </div>
     </aside>

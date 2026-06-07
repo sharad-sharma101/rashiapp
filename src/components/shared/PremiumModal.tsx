@@ -2,12 +2,14 @@
 
 import React, { useState } from 'react';
 import { useAppStore } from '../../store/useAppStore';
+import { useTranslation } from '../../lib/i18n';
 import { X, Crown, Check, Sparkles } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export default function PremiumModal() {
   const { premiumModalOpen, setPremiumModalOpen, togglePremium, currentUser } = useAppStore();
   const [selectedPlan, setSelectedPlan] = useState<'monthly' | 'annual'>('annual');
+  const { t } = useTranslation();
 
   if (!premiumModalOpen) return null;
 
@@ -20,10 +22,10 @@ export default function PremiumModal() {
   };
 
   const features = [
-    { title: 'Detailed Daily Readings', desc: 'Deep dive interpretations of love, career, health & spirit energies.' },
-    { title: 'Full Natal Chart Analysis', desc: 'Unlock detailed degree assessments, house placements & planet aspects.' },
-    { title: 'Compatibility Reports', desc: 'Detailed synastry matches and relationship compatibility index.' },
-    { title: 'Transit Alerts', desc: 'Real-time push alerts whenever planets transition your native houses.' }
+    { title: t('premium.features.0.title'), desc: t('premium.features.0.desc') },
+    { title: t('premium.features.1.title'), desc: t('premium.features.1.desc') },
+    { title: t('premium.features.2.title'), desc: t('premium.features.2.desc') },
+    { title: t('premium.features.3.title'), desc: t('premium.features.3.desc') }
   ];
 
   return (
@@ -37,7 +39,7 @@ export default function PremiumModal() {
         <div className="flex justify-between items-center mb-6">
           <div className="flex items-center gap-1 text-brand-gold">
             <Crown className="w-4 h-4 fill-brand-gold text-brand-gold" />
-            <span className="text-xs font-bold uppercase tracking-widest font-sans">Premium Access</span>
+            <span className="text-xs font-bold uppercase tracking-widest font-sans">{t('sidebar.go_premium')}</span>
           </div>
           <button 
             onClick={() => setPremiumModalOpen(false)}
@@ -50,9 +52,9 @@ export default function PremiumModal() {
         {/* Title */}
         <div className="text-center mb-6">
           <h3 className="font-serif text-2xl md:text-3xl font-bold tracking-wide text-zinc-100">
-            Unlock <span className="text-brand-gold font-serif">Rashi</span>app Premium
+            {t('premium.title')}
           </h3>
-          <p className="text-xs text-zinc-400 mt-1.5">Full cosmic access, no limits</p>
+          <p className="text-xs text-zinc-400 mt-1.5">{t('premium.desc')}</p>
         </div>
 
         {/* Feature List */}
@@ -81,12 +83,14 @@ export default function PremiumModal() {
                 : 'border-cosmic-border bg-white/2'
             }`}
           >
-            <span className="text-[9px] font-bold uppercase tracking-widest text-zinc-500 block mb-1">Monthly</span>
+            <span className="text-[9px] font-bold uppercase tracking-widest text-zinc-500 block mb-1">
+              {t('premium.plans.monthly.title')}
+            </span>
             <div className="flex items-baseline gap-1">
-              <span className="text-xl font-bold text-zinc-200">₹299</span>
+              <span className="text-xl font-bold text-zinc-200">{t('premium.plans.monthly.price')}</span>
               <span className="text-[10px] text-zinc-500">/mo</span>
             </div>
-            <span className="text-[9px] text-zinc-400 block mt-1">Billed month-to-month</span>
+            <span className="text-[9px] text-zinc-400 block mt-1">{t('premium.plans.monthly.desc')}</span>
           </div>
 
           {/* Annual */}
@@ -99,14 +103,16 @@ export default function PremiumModal() {
             }`}
           >
             <span className="absolute top-2 right-2 px-1.5 py-0.5 bg-brand-gold text-zinc-950 text-[8px] font-extrabold rounded-full uppercase tracking-wider">
-              Save 33%
+              {t('premium.plans.annual.badge')}
             </span>
-            <span className="text-[9px] font-bold uppercase tracking-widest text-zinc-500 block mb-1">Annual</span>
+            <span className="text-[9px] font-bold uppercase tracking-widest text-zinc-500 block mb-1">
+              {t('premium.plans.annual.title')}
+            </span>
             <div className="flex items-baseline gap-1">
-              <span className="text-xl font-bold text-brand-gold">₹199</span>
+              <span className="text-xl font-bold text-brand-gold">{t('premium.plans.annual.price')}</span>
               <span className="text-[10px] text-zinc-500">/mo</span>
             </div>
-            <span className="text-[9px] text-zinc-400 block mt-1">₹2,388 billed yearly</span>
+            <span className="text-[9px] text-zinc-400 block mt-1">{t('premium.plans.annual.desc')}</span>
           </div>
         </div>
 
@@ -118,14 +124,14 @@ export default function PremiumModal() {
           <Sparkles className="w-4 h-4 fill-white text-white animate-pulse-glow" />
           <span>
             {selectedPlan === 'annual' 
-              ? 'Continue with Annual — ₹2,388/yr' 
-              : 'Continue with Monthly — ₹299/mo'
+              ? t('premium.cta.annual') 
+              : t('premium.cta.monthly')
             }
           </span>
         </button>
 
         <p className="text-[9px] text-zinc-500 text-center mt-3 leading-relaxed">
-          Secure bank processing. Renews automatically. Cancel anytime. Terms apply.
+          {t('premium.security')}
         </p>
 
       </div>

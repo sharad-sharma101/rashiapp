@@ -1,0 +1,489 @@
+{
+  "common": {
+    "days": {
+      "Monday": "Lunes",
+      "Tuesday": "Martes",
+      "Wednesday": "Miércoles",
+      "Thursday": "Jueves",
+      "Friday": "Viernes",
+      "Saturday": "Sábado",
+      "Sunday": "Domingo"
+    },
+    "elements": {
+      "Fire": "Fuego",
+      "Earth": "Tierra",
+      "Air": "Aire",
+      "Water": "Agua"
+    },
+    "qualities": {
+      "Cardinal": "Cardinal",
+      "Fixed": "Fijo",
+      "Mutable": "Mutable"
+    },
+    "loading": "Cargando...",
+    "error": "Error",
+    "required": "Este campo es obligatorio",
+    "upgrade": "Actualizar",
+    "locked": "Bloqueado",
+    "unlocked": "Desbloqueado"
+  },
+  "sidebar": {
+    "brand": "RashiApp",
+    "tagline": "Santuario Celestial",
+    "overview": "Cosmo-visión",
+    "readings": "Lecturas Celestiales",
+    "account": "Tu Santuario",
+    "tabs": {
+      "today": "Lectura de Hoy",
+      "birth_chart": "Carta Natal",
+      "compatibility": "Compatibilidad de Amor",
+      "transits": "Tránsitos Planetarios",
+      "settings": "Ajustes del Santuario"
+    },
+    "go_premium": "Hazte Premium",
+    "premium_desc": "Desbloquea el análisis completo de tu carta natal, reportes de sinastría y alertas de tránsito.",
+    "upgrade_now": "Actualizar Ahora",
+    "premium_active": "Premium Activo",
+    "premium_active_desc": "Revelaciones celestiales ilimitadas desbloqueadas.",
+    "sign_out": "Cerrar Sesión"
+  },
+  "header": {
+    "greeting": {
+      "morning": "Buenos días",
+      "afternoon": "Buenas tardes",
+      "evening": "Buenas noches"
+    },
+    "subheading": "Bienvenido de nuevo a tu guía celestial.",
+    "search_placeholder": "Buscar signos zodiacales, planetas...",
+    "waning_gibbous": "☽ Luna Gibbosa Menguante",
+    "moon_in_pisces": "Luna en Piscis",
+    "premium_active": "Premium Activo",
+    "simulate_premium": "Simular Premium",
+    "simulate_tooltip": "Alternar simulador premium"
+  },
+  "onboarding": {
+    "welcome_title": "Entrar al Santuario Celestial",
+    "welcome_desc": "Introduce tus parámetros de nacimiento exactos. Nuestro motor de astrología computacional trazará las alineaciones celestiales en el segundo preciso de tu llegada para construir tu plano cósmico.",
+    "form": {
+      "name_label": "Tu Nombre",
+      "name_placeholder": "ej., Arjun Sharma",
+      "date_label": "Fecha de Nacimiento",
+      "time_label": "Hora de Nacimiento",
+      "place_label": "Lugar de Nacimiento (Ciudad)",
+      "place_placeholder": "ej., Bombay, India",
+      "place_desc": "Se usa para aproximar tu ascendente celestial y las casas planetarias.",
+      "button": "Decodificar mi Plano Cósmico"
+    },
+    "calculating": "Decodificando alineaciones...",
+    "steps": [
+      "Cruzando hora de nacimiento con coordenadas...",
+      "Localizando posiciones del Sol y la Luna...",
+      "Calculando tránsitos de casas y grados de Ascendente...",
+      "Sintetizando alineaciones celestiales..."
+    ],
+    "decoded": {
+      "title": "Plano Cósmico Decodificado",
+      "desc": "Tus parámetros astrológicos han sido decodificados:",
+      "sun": "Signo Solar",
+      "moon": "Signo Lunar",
+      "rising": "Signo Ascendente",
+      "button": "Entrar a tu Santuario"
+    }
+  },
+  "premium": {
+    "title": "Desbloquea el Cosmos",
+    "desc": "Obtén acceso completo e ilimitado a tu mapa astrológico y alineaciones profundas de relaciones.",
+    "features": [
+      {
+        "title": "Lecturas Diarias Detalladas",
+        "desc": "Interpretaciones profundas de tus energías de amor, carrera, salud y espíritu."
+      },
+      {
+        "title": "Análisis de Carta Natal Completo",
+        "desc": "Desbloquea evaluaciones detalladas de grados, posiciones de casas y aspectos planetarios."
+      },
+      {
+        "title": "Reportes de Compatibilidad",
+        "desc": "Coincidencias detalladas de sinastría e índice de compatibilidad de relaciones."
+      },
+      {
+        "title": "Alertas de Tránsito",
+        "desc": "Alertas push en tiempo real cada vez que los planetas transiten por tus casas natales."
+      }
+    ],
+    "plans": {
+      "monthly": {
+        "title": "Acceso Mensual",
+        "price": "₹299",
+        "desc": "Cancela en cualquier momento"
+      },
+      "annual": {
+        "title": "Pase Anual",
+        "price": "₹199",
+        "desc": "₹2,388 facturado anualmente",
+        "badge": "Ahorra 33%"
+      }
+    },
+    "cta": {
+      "monthly": "Continuar con Mensual — ₹299/mes",
+      "annual": "Continuar con Anual — ₹2,388/año"
+    },
+    "security": "Procesamiento bancario seguro. Se renueva automáticamente. Cancela cuando quieras. Aplican términos."
+  },
+  "settings": {
+    "birth_details": {
+      "title": "Detalles de Nacimiento",
+      "dob": "Fecha de Nacimiento",
+      "tob": "Hora de Nacimiento",
+      "pob": "Lugar de Nacimiento",
+      "edit_btn": "Editar Detalles de Nacimiento"
+    },
+    "system_settings": {
+      "title": "Configuración del Sistema",
+      "notifications": {
+        "title": "Notificaciones Push",
+        "desc": "Recibe alertas de horóscopo diario y tránsitos planetarios."
+      },
+      "reminder": {
+        "title": "Hora de Recordatorio Diario",
+        "desc": "Elige a qué hora deseas recibir tus notificaciones de lectura diaria."
+      },
+      "language": {
+        "title": "Idioma de la App",
+        "desc": "Vocabulario localizado predeterminado para reportes.",
+        "english": "English (Inglés)",
+        "hindi": "Hindi (Hindi)",
+        "spanish": "Español"
+      },
+      "premium_status": {
+        "title": "Estado de Membresía Premium",
+        "desc": "Alterna para probar vistas premium y muros de pago al instante.",
+        "subscribed": "Premium Suscrito",
+        "free": "Cuenta Gratis"
+      }
+    },
+    "legal": {
+      "privacy": "Política de Privacidad",
+      "terms": "Términos de Servicio"
+    }
+  },
+  "today": {
+    "daily_header": "Puntuación de Energía Diaria",
+    "reading_title": "Revelaciones Cósmicas de Hoy",
+    "quick_stats": "Estadísticas Cósmicas Rápidas",
+    "sign_label": "Signo {type}",
+    "transits_label": "Tránsitos Activos",
+    "transit_count": "{count} Tránsitos",
+    "aspect_summary": "Mercurio Rx • Saturno • Venus",
+    "moon_phase": "Fase Lunar",
+    "illumination": "iluminación",
+    "moon_phase_desc": "Un momento para liberar, reflexionar y soltar lo que ya no sirve. Permite que las corrientes intuitivas guíen tus elecciones.",
+    "lucky_elements": "Elementos de la Suerte",
+    "colour": "Color",
+    "stone": "Piedra",
+    "day": "Día",
+    "energy": {
+      "Love": "Amor",
+      "Career": "Carrera",
+      "Health": "Salud",
+      "Finance": "Finanzas"
+    },
+    "readings": {
+      "Scorpio": "La Luna en Piscis amplifica tu ya considerable intuición hoy. Lo que yace bajo la superficie es tuyo para percibirlo; confía en la corriente subyacente que sientes tanto en las conversaciones como en los silencios. Una tensión largamente sostenida alcanza su resolución natural hacia la noche.",
+      "Aries": "Tu planeta regente, Marte, está desatando una ola de ambición creativa. No te detengas a la hora de tomar la iniciativa en ese proyecto que has estado posponiendo. Las alineaciones cósmicas sugieren rápidas recompensas para quienes se atrevan a actuar.",
+      "Taurus": "Una energía de arraigo pacífica te rodea hoy. Conéctate con la naturaleza o concéntrate en un trabajo lento y deliberado. Las revelaciones financieras surgirán si revisas tus metas a largo plazo en lugar de buscar ganancias rápidas.",
+      "Gemini": "Tu velocidad mental no tiene rival hoy, pero ten cuidado de no dispersar tu energía. Concéntrate en una tarea importante en lugar de hacer malabarismos con cinco. Un mensaje desde la distancia trae oportunidades interesantes.",
+      "Cancer": "Te sientes muy protector con tu energía y tu hogar. Tómate un tiempo para recargar energías. Las corrientes lunares destacan tus habilidades intuitivas; deja que tus sentimientos guíen tus decisiones hoy.",
+      "Leo": "Tu encanto solar brilla con fuerza hoy. Tu carisma es alto, lo que lo convierte en un día perfecto para presentaciones, contactos o expresar tu opinión. Los demás se sienten naturalmente atraídos por tu liderazgo y tu perspectiva positiva.",
+      "Virgo": "Concéntrate en la organización y la optimización hoy. Tu capacidad para detectar pequeños detalles salvará el día en un proyecto en el trabajo. Evita la autocrítica y concéntrate en mejoras prácticas.",
+      "Libra": "Los tránsitos armoniosos están suavizando cualquier bache en tus relaciones. Es un día maravilloso para colaborar, ceder y apreciar las cosas buenas. Una idea creativa encierra una gran promesa.",
+      "Sagittarius": "Tu deseo de aventura es mayor. Amplía tus horizontes leyendo, planificando un viaje o entablando debates filosóficos profundos. Busca la verdad por encima de todo hoy.",
+      "Capricorn": "Un enfoque disciplinado y pragmático te ayuda a alcanzar tus objetivos hoy. Las ambiciones profesionales se ven muy favorecidas. Sigue subiendo con paso firme; personas clave notan tu dedicación.",
+      "Aquarius": "Se destacan tus ideas únicas y tus objetivos humanitarios. Piensa con originalidad y propone soluciones innovadoras. Conectarte con un grupo o comunidad te aportará beneficios mutuos.",
+      "Pisces": "Estás nadando en un mar de intensa imaginación y flujo espiritual. Las actividades artísticas y la meditación profunda se ven muy favorecidas. Tus sueños podrían guardar mensajes clave esta noche."
+    }
+  },
+  "natal": {
+    "title": "Posiciones Natales",
+    "chart_helper": "Ascendente (ASC) alineado a la izquierda. Haz clic en los nodos de los planetas para analizar sus posiciones.",
+    "info_title": "Análisis Celestial",
+    "table": {
+      "planet": "Planeta",
+      "sign": "Signo",
+      "position": "Grado",
+      "house": "Casa",
+      "details": "Acción"
+    },
+    "view_analysis": "Analizar",
+    "house_number": "Casa {number}",
+    "interpretations": {
+      "Sun_Scorpio": "Tu Sol en Escorpio te impulsa a buscar la intensidad, la verdad y la profundidad psicológica. Posees una fuerza de voluntad increíble y una capacidad de regeneración asombrosa. En la Casa 1, esta identidad central es altamente visible; proyectas una presencia magnética, reservada y poderosa.",
+      "Moon_Pisces": "Tu Luna en Piscis te otorga un océano emocional profundo. Eres extremadamente sensible, empático y perceptivo. En la Casa 8, tus respuestas emocionales están intensamente ligadas a valores espirituales, misterios ocultos y recursos compartidos.",
+      "Mercury_Scorpio": "Mercurio en Escorpio te otorga una mente inquisitiva e investigadora. Hablas con franqueza y buscas los motivos ocultos detrás de las palabras de los demás. Destacas a la hora de resolver acertijos complejos y comprender la psicología humana.",
+      "Venus_Libra": "Venus en Libra te convierte en un amante de la armonía, del equilibrio en las relaciones y de una estética refinada. Buscas la igualdad y la paz en las asociaciones, prefiriendo la diplomacia social y el compromiso mutuo para resolver disputas.",
+      "Mars_Leo": "Marte en Leo canaliza tu energía hacia una expresión dramática, creativa y una acción orgullosa. Persigues tus metas con pasión y prosperas cuando tus esfuerzos de liderazgo son reconocidos por quienes te rodean.",
+      "Jupiter_Aries": "Júpiter en Aries trae expansión y buena fortuna a través del valor pionero, la iniciativa individual y nuevos emprendimientos audaces. Creces confiando en tus instintos y asumiendo riesgos calculados.",
+      "Saturn_Taurus": "Saturn en Tauro exige que construyas una estructura y una disciplina financiera sólida. Aprendes paciencia al lidiar con realidades físicas, construyendo seguridad y creando bases estables lentamente.",
+      "Uranus_Aquarius": "Urano en Acuario destaca un período de innovación generacional, pensamiento rebelde y avance humanitario. Buscas revolucionar los sistemas sociales utilizando el progreso tecnológico.",
+      "Neptune_Capricorn": "Neptuno en Capricornio estructura los sueños y la intuición espiritual en marcos prácticos. Buscas manifestar ideales artísticos o espirituales en logros profesionales tangibles."
+    },
+    "premium_lock": {
+      "title": "Desbloquear Análisis de Aspectos Completo",
+      "desc": "Desbloquea el análisis detallado de conjunciones, oposiciones y trígonos que afectan tu carrera y tus relaciones.",
+      "btn": "Desbloquear Reporte de Aspectos"
+    }
+  },
+  "compatibility": {
+    "selector_title": "Selector de Sinastría",
+    "label_sign_a": "Signo A",
+    "label_sign_b": "Signo B",
+    "overall_match": "Coincidencia General",
+    "element_compare": "Comparando elementos {elemA} y {elemB}.",
+    "analysis_title": "Análisis de Sinastría",
+    "compatibility_header": "Compatibilidad de {signA} y {signB}",
+    "categories": {
+      "Emotional": "Compatibilidad Emocional",
+      "Intellect": "Compatibilidad Intelectual",
+      "Physical": "Compatibilidad Física",
+      "Values": "Compatibilidad de Valores"
+    },
+    "other_matches_title": "Otras Coincidencias para {sign}",
+    "other_match_element": "Signo de {element}",
+    "other_match_percentage": "{score}% de coincidencia",
+    "premium_lock": {
+      "title": "Desbloquear Reportes de Compatibilidad",
+      "desc": "Desbloquea análisis detallados de afinidad planetaria, cálculos de punto medio compuesto e índices de matrimonio/amistad.",
+      "btn": "Desbloquear Reporte"
+    },
+    "descriptions": {
+      "high": "Una pareja profunda. {signA} y {signB} comparten un profundo entendimiento emocional y una apreciación instintiva de las necesidades no expresadas del otro. Alimentan las pasiones mutuas e inspiran la transformación personal, creando un vínculo duradero basado en el respeto mutuo y los sueños compartidos.",
+      "medium": "Una coincidencia dinámica y estimulante. {signA} y {signB} se desafían mutuamente a crecer y explorar nuevas dimensiones. Aunque puedan tener enfoques diferentes de la vida, su conexión mental es fuerte y sus diferencias a menudo se sienten complementarias más que contradictorias.",
+      "low": "Una conexión que requiere paciencia y crecimiento. {signA} y {signB} operan en longitudes de onda diferentes, lo que puede provocar malentendidos si no expresan explícitamente sus necesidades. Sin embargo, si ambos están dispuestos a aprender de la perspectiva del otro, pueden formar una asociación muy gratificante y equilibrada."
+    }
+  },
+  "transits": {
+    "report_types": {
+      "daily": "Reporte Diario",
+      "weekly": "Reporte Semanal",
+      "monthly": "Reporte Mensual",
+      "yearly": "Reporte Anual"
+    },
+    "active_transits_title": "Tránsitos Activos",
+    "alignments_today": "Alineaciones Planetarias de Hoy",
+    "subheading": "Cómo la posición actual del sistema solar se cruza con el zodíaco. Estas configuraciones impulsan el clima emocional y espiritual general para el período actual.",
+    "retrograde_alert": {
+      "title": "Mercurio Retrógrado",
+      "desc": "Mercurio se encuentra actualmente retrógrado en Escorpio. Evita compras importantes de tecnología, firma contratos solo después de verificarlos dos veces y espera retrasos menores en los viajes. Concéntrate en su lugar en la introspección, la revisión de proyectos pasados y la sanación emocional profunda."
+    },
+    "premium_lock": {
+      "title": "Perspectiva Cósmica Anual",
+      "desc": "Desbloquea un desglose mes a mes de los tránsitos de 2026 que detallan picos de crecimiento profesional, ventanas de romance y cambios financieros.",
+      "locked_banner": "Retornos Solares 2026",
+      "locked_desc": "Análisis del grado de retorno del Sol en relación con las casas de tu carta natal.",
+      "locked_label": "Bloqueado",
+      "btn": "Desbloquear Pronóstico 2026",
+      "unlocked_title": "✓ Revelaciones Premium Desbloqueadas",
+      "unlocked_desc": "Tu pronóstico de 2026 indica una gran transformación profesional en octubre cuando Plutón entre en Acuario, aspectando tu cúmulo nativo en Escorpio. Prepárate para expandir tu liderazgo.",
+      "download_pdf": "Descargar Reporte PDF"
+    },
+    "items": {
+      "Mercury Rx": {
+        "planet": "Mercurio Rx",
+        "sign": "Escorpio",
+        "degree": "7° 55'",
+        "status": "Retrógrado",
+        "desc": "Mercurio está retrógrado en Escorpio. La comunicación se vuelve hacia adentro; los secretos pueden salir a la luz. Ten precaución con los acuerdos escritos, revisa los contratos financieros y evita conclusiones rápidas."
+      },
+      "Saturn": {
+        "planet": "Saturno",
+        "sign": "Piscis",
+        "degree": "19° 42'",
+        "status": "Directo",
+        "desc": "Saturno en Piscis exige madurez emocional y disciplina estructural. Tus sueños se están estructurando. Es hora de manifestar visiones creativas en realidades tangibles con paciencia."
+      },
+      "Venus": {
+        "planet": "Venus",
+        "sign": "Libra",
+        "degree": "23° 08'",
+        "status": "Directo",
+        "desc": "Venus reside en su signo natal de Libra. El afecto es armonioso, se destaca la belleza y se restaura el equilibrio en las relaciones. Un momento perfecto para resolver tensiones sociales."
+      }
+    }
+  },
+  "zodiac": {
+    "Aries": {
+      "name": "Aries",
+      "dateRange": "Mar 21 - Abr 19",
+      "element": "Fuego",
+      "quality": "Cardinal",
+      "rulingPlanet": "Marte",
+      "color": "Rojo Brillante",
+      "stone": "Diamante",
+      "day": "Martes",
+      "description": "Pionero, audaz y valiente. Lideras con acción y pasión, siempre listo para iniciar nuevos viajes."
+    },
+    "Taurus": {
+      "name": "Tauro",
+      "dateRange": "Abr 20 - May 20",
+      "element": "Tierra",
+      "quality": "Fijo",
+      "rulingPlanet": "Venus",
+      "color": "Verde Bosque",
+      "stone": "Esmeralda",
+      "day": "Viernes",
+      "description": "Estable, paciente y amante de la belleza. Construyes cimientos sólidos y valoras la comodidad y la seguridad."
+    },
+    "Gemini": {
+      "name": "Géminis",
+      "dateRange": "May 21 - Jun 20",
+      "element": "Aire",
+      "quality": "Mutable",
+      "rulingPlanet": "Mercurio",
+      "color": "Amarillo Brillante",
+      "stone": "Ágata",
+      "day": "Miércoles",
+      "description": "Curioso, versátil y expresivo. Te encanta aprender, compartir ideas y conectarte con la gente."
+    },
+    "Cancer": {
+      "name": "Cáncer",
+      "dateRange": "Jun 21 - Jul 22",
+      "element": "Agua",
+      "quality": "Cardinal",
+      "rulingPlanet": "Luna",
+      "color": "Plata/Blanco",
+      "stone": "Perla",
+      "day": "Lunes",
+      "description": "Intuitivo, protector y empático. Sientes profundamente y estás estrechamente conectado con el hogar, la familia y la memoria."
+    },
+    "Leo": {
+      "name": "Leo",
+      "dateRange": "Jul 23 - Ago 22",
+      "element": "Fuego",
+      "quality": "Fijo",
+      "rulingPlanet": "Sol",
+      "color": "Oro/Naranja",
+      "stone": "Rubí",
+      "day": "Domingo",
+      "description": "Radiante, orgulloso y generoso. Brillas bajo los focos, te expresas de forma dramática y apoyas a los demás con calidez."
+    },
+    "Virgo": {
+      "name": "Virgo",
+      "dateRange": "Ago 23 - Sep 22",
+      "element": "Tierra",
+      "quality": "Mutable",
+      "rulingPlanet": "Mercurio",
+      "color": "Azul Marino/Gris",
+      "stone": "Zafiro",
+      "day": "Miércoles",
+      "description": "Analítico, servicial y preciso. Encuentras la belleza en los detalles y buscas mejorarte a ti mismo y al mundo."
+    },
+    "Libra": {
+      "name": "Libra",
+      "dateRange": "Sep 23 - Oct 22",
+      "element": "Aire",
+      "quality": "Cardinal",
+      "rulingPlanet": "Venus",
+      "color": "Rosa Palo/Azul Pastel",
+      "stone": "Ópalo",
+      "day": "Viernes",
+      "description": "Armonioso, diplomático y artístico. Buscas el equilibrio en todas las relaciones y aprecias el diseño estético."
+    },
+    "Scorpio": {
+      "name": "Escorpio",
+      "dateRange": "Oct 23 - Nov 21",
+      "element": "Agua",
+      "quality": "Fijo",
+      "rulingPlanet": "Plutón/Marte",
+      "color": "Borgoña Profundo",
+      "stone": "Obsidiana",
+      "day": "Martes",
+      "description": "Apasionado, magnético y transformador. Buscas verdades profundas bajo la superficie, mostrando una intensa fuerza y enfoque."
+    },
+    "Sagittarius": {
+      "name": "Sagitario",
+      "dateRange": "Nov 22 - Dic 21",
+      "element": "Fuego",
+      "quality": "Mutable",
+      "rulingPlanet": "Júpiter",
+      "color": "Púrpura Real",
+      "stone": "Topacio",
+      "day": "Jueves",
+      "description": "Optimista, aventurero y filosófico. Buscas la verdad, la sabiduría y la libertad, explorando nuevos horizontes."
+    },
+    "Capricorn": {
+      "name": "Capricornio",
+      "dateRange": "Dic 22 - Ene 19",
+      "element": "Tierra",
+      "quality": "Cardinal",
+      "rulingPlanet": "Saturno",
+      "color": "Negro Carbón",
+      "stone": "Granate",
+      "day": "Sábado",
+      "description": "Disciplinado, ambicioso y práctico. Escalas grandes alturas paso a paso, valorando la tradición y el trabajo duro."
+    },
+    "Aquarius": {
+      "name": "Acuario",
+      "dateRange": "Ene 20 - Feb 18",
+      "element": "Aire",
+      "quality": "Fijo",
+      "rulingPlanet": "Urano/Saturno",
+      "color": "Azul Eléctrico",
+      "stone": "Amatista",
+      "day": "Sábado",
+      "description": "Original, humanitario e intelectual. Miras hacia el futuro, valoras la individualidad y apoyas el progreso."
+    },
+    "Pisces": {
+      "name": "Piscis",
+      "dateRange": "Feb 19 - Mar 20",
+      "element": "Agua",
+      "quality": "Mutable",
+      "rulingPlanet": "Neptuno/Júpiter",
+      "color": "Verde Mar/Aqua",
+      "stone": "Aguamarina",
+      "day": "Jueves",
+      "description": "Empático, artístico y soñador. Te sientes conectado con lo espiritual, moviéndote con fluidez e imaginación infinita."
+    }
+  },
+  "planets": {
+    "Sun": {
+      "name": "Sol",
+      "description": "Representa tu ego central, identidad y fuerza vital principal."
+    },
+    "Moon": {
+      "name": "Luna",
+      "description": "Representa tu mente subconsciente, reacciones emocionales y lo que te hace sentir seguro."
+    },
+    "Mercury": {
+      "name": "Mercurio",
+      "description": "Rige la inteligencia, la comunicación y el pensamiento analítico."
+    },
+    "Venus": {
+      "name": "Venus",
+      "description": "Rige el amor, la belleza, los valores y la expresión artística."
+    },
+    "Mars": {
+      "name": "Marte",
+      "description": "Rige la acción, el impulso, la energía física y la asertividad."
+    },
+    "Jupiter": {
+      "name": "Júpiter",
+      "description": "Rige el crecimiento, la expansión, la buena fortuna y la filosofía."
+    },
+    "Saturn": {
+      "name": "Saturno",
+      "description": "Rige la disciplina, la estructura, la responsabilidad y las lecciones de la carrera profesional."
+    },
+    "Uranus": {
+      "name": "Urano",
+      "description": "Rige la innovación, la rebelión, el cambio repentino y la individualidad."
+    },
+    "Neptune": {
+      "name": "Neptuno",
+      "description": "Rige la intuición, los sueños, la conexión espiritual y la ilusión."
+    }
+  },
+  "page": {
+    "fallback_btn": "Inicializar Santuario",
+    "fallback_desc": "Tu santuario personal para la astrología, la lectura de cartas y el seguimiento cósmico."
+  }
+}

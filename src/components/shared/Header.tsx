@@ -3,6 +3,7 @@
 import React from 'react';
 import { useAppStore } from '../../store/useAppStore';
 import { Menu, Search, Bell, Sparkles, Crown } from 'lucide-react';
+import { useTranslation } from '../../lib/i18n';
 
 export default function Header() {
   const { 
@@ -11,20 +12,23 @@ export default function Header() {
     togglePremium,
     activeTab
   } = useAppStore();
+  const { t, locale } = useTranslation();
 
   if (!currentUser) return null;
 
-  // Format current date
-  // For demo, we can lock to Tuesday, 26 May 2026 as in the mockup, or use current date.
-  // Using the exact mockup date creates high-fidelity visuals.
-  const displayDate = "Tuesday, 26 May 2026";
-  const displayMoonSign = "Moon in Pisces";
+  // Format current date dynamically based on selected locale
+  const displayDate = new Date("2026-05-26T12:00:00").toLocaleDateString(
+    locale === 'en' ? 'en-US' : locale === 'hi' ? 'hi-IN' : 'es-ES',
+    { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }
+  );
+  
+  const displayMoonSign = t('header.moon_in_pisces');
 
   const getGreeting = () => {
     const hr = new Date().getHours();
-    if (hr < 12) return 'Good morning';
-    if (hr < 17) return 'Good afternoon';
-    return 'Good evening';
+    if (hr < 12) return t('header.greeting.morning');
+    if (hr < 17) return t('header.greeting.afternoon');
+    return t('header.greeting.evening');
   };
 
   return (
@@ -57,7 +61,7 @@ export default function Header() {
           <Search className="absolute left-3 top-2.5 w-4 h-4 text-zinc-500" />
           <input 
             type="text" 
-            placeholder="Search signs, planets..." 
+            placeholder={t('header.search_placeholder')} 
             className="w-full pl-9 pr-4 py-2 bg-white/5 border border-cosmic-border rounded-full text-xs text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-brand-gold/50 focus:ring-1 focus:ring-brand-gold/30 transition-all"
           />
         </div>
@@ -65,7 +69,7 @@ export default function Header() {
         {/* Quick Moon Phase indicator */}
         <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-white/5 border border-cosmic-border rounded-full text-xs text-zinc-400">
           <span className="w-2 h-2 rounded-full bg-brand-gold animate-pulse-glow"></span>
-          <span>☽ Waning Gibbous</span>
+          <span>{t('header.waning_gibbous')}</span>
         </div>
 
         {/* Notifications and Premium Toggle */}
@@ -73,7 +77,7 @@ export default function Header() {
           {/* Quick Premium Simulator Toggle (Highly helpful for testing premium features!) */}
           <button 
             onClick={togglePremium}
-            title="Toggle Premium Simulator"
+            title={t('header.simulate_tooltip')}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all border
               ${currentUser.isPremium 
                 ? 'bg-brand-gold/10 border-brand-gold/30 text-brand-gold' 
@@ -82,7 +86,9 @@ export default function Header() {
             `}
           >
             <Sparkles className="w-3.5 h-3.5" />
-            <span className="hidden xs:inline">{currentUser.isPremium ? 'Premium Active' : 'Simulate Premium'}</span>
+            <span className="hidden xs:inline">
+              {currentUser.isPremium ? t('header.premium_active') : t('header.simulate_premium')}
+            </span>
           </button>
 
           <button className="p-2 rounded-lg bg-white/5 border border-cosmic-border text-zinc-400 hover:text-zinc-200 relative">

@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { ZODIAC_SIGNS, PlanetPlacement } from '../../lib/astrology/engine';
+import { useTranslation } from '../../lib/i18n';
 
 interface ChartWheelProps {
   placements: PlanetPlacement[];
@@ -19,6 +20,7 @@ export default function ChartWheel({
   selectedPlanetName
 }: ChartWheelProps) {
   const [hoveredPlanet, setHoveredPlanet] = useState<string | null>(null);
+  const { t } = useTranslation();
 
   // SVG dimensions
   const size = 320;
@@ -273,7 +275,7 @@ export default function ChartWheel({
 
       {/* Helper Legend */}
       <span className="text-[10px] text-zinc-500 mt-2 font-sans">
-        Ascendant (ASC) aligned left. Click planet nodes to analyze placements.
+        {t('natal.chart_helper')}
       </span>
     </div>
   );
