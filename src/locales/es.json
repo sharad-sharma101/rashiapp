@@ -485,5 +485,16 @@
   "page": {
     "fallback_btn": "Inicializar Santuario",
     "fallback_desc": "Tu santuario personal para la astrología, la lectura de cartas y el seguimiento cósmico."
+  },
+  "search": {
+    "placeholder": "Buscar rutas, secciones, configuración...",
+    "empty": "Sin resultados",
+    "open": "Abrir",
+    "category": {
+      "route": "Ruta",
+      "section": "Sección",
+      "setting": "Configuración",
+      "zodiac": "Zodiaco"
+    }
   }
 }

@@ -487,5 +487,16 @@
   "page": {
     "fallback_btn": "Initialize Sanctuary",
     "fallback_desc": "Your personal sanctuary for astrology, chart reading, and cosmic tracking."
+  },
+  "search": {
+    "placeholder": "Search routes, sections, settings...",
+    "empty": "No results found",
+    "open": "Open",
+    "category": {
+      "route": "Route",
+      "section": "Section",
+      "setting": "Setting",
+      "zodiac": "Zodiac"
+    }
   }
 }

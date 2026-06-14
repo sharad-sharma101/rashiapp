@@ -6,6 +6,7 @@ import Sidebar from '../components/shared/Sidebar';
 import Header from '../components/shared/Header';
 import OnboardingModal from '../components/shared/OnboardingModal';
 import PremiumModal from '../components/shared/PremiumModal';
+import GlobalSearch from '../components/shared/GlobalSearch';
 
 // Panels
 import TodayReading from '../components/feature-specific/TodayReading';
@@ -130,6 +131,7 @@ export default function Home() {
       {/* Global Modals */}
       <OnboardingModal />
       <PremiumModal />
+      <GlobalSearch />
 
     </div>
   );

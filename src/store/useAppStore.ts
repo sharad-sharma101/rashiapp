@@ -21,6 +21,7 @@ interface AppState {
   premiumModalOpen: boolean;
   onboardingOpen: boolean;
   language: 'en' | 'hi' | 'es';
+  globalSearchOpen: boolean;
   
   // User Profile States
   currentUser: UserProfile | null;
@@ -33,6 +34,7 @@ interface AppState {
   setOnboardingOpen: (open: boolean) => void;
   setLanguage: (lang: 'en' | 'hi' | 'es') => void;
   setCurrentUser: (user: UserProfile | null) => void;
+  setGlobalSearchOpen: (open: boolean) => void;
   
   // High-level Actions
   loginUser: (user: UserProfile) => void;
@@ -67,6 +69,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   premiumModalOpen: false,
   onboardingOpen: false,
   language: 'en',
+  globalSearchOpen: false,
   
   currentUser: defaultUser,
   astrologicalProfile: initialProfile,
@@ -76,6 +79,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   setPremiumModalOpen: (open) => set({ premiumModalOpen: open }),
   setOnboardingOpen: (open) => set({ onboardingOpen: open }),
   setLanguage: (lang) => set({ language: lang }),
+  setGlobalSearchOpen: (open) => set({ globalSearchOpen: open }),
   
   setCurrentUser: (user) => {
     if (user) {

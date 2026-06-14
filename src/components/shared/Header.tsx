@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { useAppStore } from '../../store/useAppStore';
-import { Menu, Search, Bell, Sparkles, Crown } from 'lucide-react';
+import { Menu, Search, Bell, Sparkles, Crown, Command } from 'lucide-react';
 import { useTranslation } from '../../lib/i18n';
 
 export default function Header() {
@@ -56,15 +56,18 @@ export default function Header() {
 
       {/* Right side: Search, Moon info & Utilities */}
       <div className="flex items-center gap-4 flex-wrap md:flex-nowrap">
-        {/* Search */}
-        <div className="relative w-full md:w-64">
-          <Search className="absolute left-3 top-2.5 w-4 h-4 text-zinc-500" />
-          <input 
-            type="text" 
-            placeholder={t('header.search_placeholder')} 
-            className="w-full pl-9 pr-4 py-2 bg-white/5 border border-cosmic-border rounded-full text-xs text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-brand-gold/50 focus:ring-1 focus:ring-brand-gold/30 transition-all"
-          />
-        </div>
+        {/* Search trigger */}
+        <button
+          onClick={() => useAppStore.getState().setGlobalSearchOpen(true)}
+          className="relative w-full md:w-64 flex items-center gap-2 px-4 py-2 bg-white/5 border border-cosmic-border rounded-full text-xs text-zinc-400 hover:text-zinc-200 hover:border-cosmic-border-hover transition-all cursor-pointer"
+        >
+          <Search className="w-4 h-4 text-zinc-500" />
+          <span className="flex-1 text-left truncate">{t('header.search_placeholder')}</span>
+          <kbd className="hidden md:inline-flex items-center gap-0.5 border border-cosmic-border rounded px-1.5 py-0.5 text-[9px] font-mono text-zinc-500 bg-white/[0.03]">
+            <Command className="w-3 h-3" />
+            K
+          </kbd>
+        </button>
 
         {/* Quick Moon Phase indicator */}
         <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-white/5 border border-cosmic-border rounded-full text-xs text-zinc-400">
